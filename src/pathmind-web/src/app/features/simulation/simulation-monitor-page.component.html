@@ -1,0 +1,86 @@
+@if (errorMessage) {
+  <section class="panel error-panel">
+    <p>{{ errorMessage }}</p>
+  </section>
+}
+
+<section class="workspace">
+  <section class="panel control-panel">
+    <div class="section-heading">
+      <p class="label">Live simulation</p>
+      <h2>Traffic generator</h2>
+      <p class="helper-text">Vehicles follow random reachable routes on the active graph and expose their interpolated position on every refresh.</p>
+    </div>
+
+    <label>
+      <span>Graph</span>
+      <select [(ngModel)]="selectedGraphName" (change)="onGraphChanged()">
+        @for (graphOption of availableGraphs; track graphOption.name) {
+          <option [value]="graphOption.name">
+            {{ graphOption.displayName }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Vehicle count</span>
+      <input type="number" min="1" max="5000" [(ngModel)]="vehicleCount" />
+    </label>
+
+    <label>
+      <span>Coordinate emission interval (ms)</span>
+      <input type="number" min="20" max="5000" [(ngModel)]="tickIntervalMs" />
+    </label>
+
+    <label>
+      <span>Speed multiplier</span>
+      <input type="number" min="0.1" step="0.1" [(ngModel)]="speedMultiplier" />
+    </label>
+
+    <label>
+      <span>Random seed</span>
+      <input type="number" [(ngModel)]="randomSeed" />
+    </label>
+
+    <div class="button-row">
+      <button type="button" (click)="startSimulation()" [disabled]="isBusy || isSimulationRunning">{{ startButtonLabel }}</button>
+      <button type="button" class="secondary" (click)="stopSimulation()" [disabled]="isBusy || !isSimulationRunning">Stop simulation</button>
+      <button type="button" class="secondary" (click)="refreshStatus()">Refresh snapshot</button>
+    </div>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span>Status</span>
+        <strong>{{ status?.isRunning ? 'Running' : 'Stopped' }}</strong>
+      </article>
+      <article class="stat-card">
+        <span>Vehicles</span>
+        <strong>{{ status?.vehicleCount ?? 0 }}</strong>
+      </article>
+      <article class="stat-card">
+        <span>Completed</span>
+        <strong>{{ status?.completedVehicleCount ?? 0 }}</strong>
+      </article>
+      <article class="stat-card">
+        <span>Ticks</span>
+        <strong>{{ status?.tickCount ?? 0 }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel map-panel">
+    <div class="section-heading">
+      <p class="label">Simulation map</p>
+      <h2>{{ graph?.graphName ?? 'Loading graph' }}</h2>
+      <p class="helper-text">
+        {{ status?.elapsedSimulationSeconds ?? 0 | number: '1.0-1' }} simulated seconds,
+        {{ vehicleMarkers.length }} visible vehicles, refresh cadence {{ status?.tickIntervalMs ?? tickIntervalMs }} ms.
+      </p>
+    </div>
+
+    <div class="map-layout">
+      <app-traffic-map [graph]="graph" [vehicleMarkers]="vehicleMarkers" />
+    </div>
+  </section>
+</section>

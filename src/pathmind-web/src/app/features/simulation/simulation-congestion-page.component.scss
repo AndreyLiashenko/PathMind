@@ -1,0 +1,184 @@
+:host {
+  display: block;
+}
+
+.workspace {
+  align-items: start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(18rem, 24rem) minmax(0, 1fr);
+}
+
+.panel,
+.stat-card,
+.edge-card,
+.edge-empty {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 1rem;
+}
+
+.panel {
+  padding: 1.5rem;
+}
+
+.control-panel {
+  display: grid;
+  gap: 1rem;
+  max-height: calc(100vh - 8rem);
+  overflow: auto;
+  position: sticky;
+  top: 0;
+}
+
+.map-panel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.section-heading {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.label {
+  color: #7dd3fc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h2,
+h3,
+p,
+dl {
+  margin: 0;
+}
+
+.helper-text,
+dt,
+.stat-card p {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stat-card {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+}
+
+.stat-dot,
+.state-dot {
+  border-radius: 999px;
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 0.95rem;
+  width: 0.95rem;
+}
+
+.stat-card strong,
+.edge-state strong {
+  font-size: 1.2rem;
+}
+
+.edge-card,
+.edge-empty {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.edge-card-heading {
+  align-items: start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.edge-state {
+  align-items: center;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.secondary {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px dashed rgba(148, 163, 184, 0.24);
+  border-radius: 0.75rem;
+  color: #f8fafc;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.75rem 0.95rem;
+}
+
+dl {
+  display: grid;
+  gap: 0.75rem;
+}
+
+dd {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0.2rem 0 0;
+}
+
+.map-layout {
+  min-height: calc(100vh - 12rem);
+  position: relative;
+}
+
+.map-layout > app-traffic-map {
+  display: block;
+  height: 100%;
+}
+
+.edge-overlay {
+  backdrop-filter: blur(16px);
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0.9rem;
+  bottom: 1rem;
+  box-shadow: 0 16px 48px rgba(2, 6, 23, 0.38);
+  display: grid;
+  gap: 1rem;
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1rem;
+  position: absolute;
+  right: 1rem;
+  width: min(22rem, calc(100% - 2rem));
+  z-index: 2;
+}
+
+@media (max-width: 1240px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    max-height: none;
+    overflow: visible;
+    position: static;
+  }
+
+  .map-layout {
+    min-height: 36rem;
+  }
+
+  .edge-overlay {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+  }
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PathMind.Core\PathMind.Core.csproj" />
+    <ProjectReference Include="..\PathMind.Graph\PathMind.Graph.csproj" />
+    <ProjectReference Include="..\PathMind.Routing\PathMind.Routing.csproj" />
+    <ProjectReference Include="..\PathMind.Simulation\PathMind.Simulation.csproj" />
+  </ItemGroup>
+
+</Project>

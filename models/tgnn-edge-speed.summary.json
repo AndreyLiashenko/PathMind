@@ -1,0 +1,7 @@
+{
+  "samples": 2700,
+  "feature_count": 6,
+  "train_mae": 0.124766,
+  "train_rmse": 0.270467,
+  "val_mae": 0.133263
+}

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PathMind.Core\PathMind.Core.csproj" />
+    <ProjectReference Include="..\PathMind.Graph\PathMind.Graph.csproj" />
+    <ProjectReference Include="..\PathMind.Routing\PathMind.Routing.csproj" />
+    <ProjectReference Include="..\PathMind.Simulation\PathMind.Simulation.csproj" />
+    <ProjectReference Include="..\PathMind.Messaging\PathMind.Messaging.csproj" />
+  </ItemGroup>
+
+</Project>

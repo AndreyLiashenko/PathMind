@@ -1,0 +1,24 @@
+{
+  "name": "pathmind-grid",
+  "displayName": "PathMind Grid Testbed",
+  "description": "Alternative grid-style graph for validating load and route behavior on a second dataset.",
+  "nodes": [
+    { "id": 101, "name": "Grid A1", "latitude": 50.5200, "longitude": 30.2500 },
+    { "id": 102, "name": "Grid A2", "latitude": 50.5200, "longitude": 30.2580 },
+    { "id": 103, "name": "Grid A3", "latitude": 50.5200, "longitude": 30.2660 },
+    { "id": 201, "name": "Grid B1", "latitude": 50.5140, "longitude": 30.2500 },
+    { "id": 202, "name": "Grid B2", "latitude": 50.5140, "longitude": 30.2580 },
+    { "id": 203, "name": "Grid B3", "latitude": 50.5140, "longitude": 30.2660 }
+  ],
+  "edges": [
+    { "id": 1001, "sourceId": 101, "targetId": 102, "lengthMeters": 650, "speedKph": 45, "roadClass": "collector" },
+    { "id": 1002, "sourceId": 102, "targetId": 103, "lengthMeters": 650, "speedKph": 45, "roadClass": "collector" },
+    { "id": 1003, "sourceId": 101, "targetId": 201, "lengthMeters": 700, "speedKph": 35, "roadClass": "local" },
+    { "id": 1004, "sourceId": 102, "targetId": 202, "lengthMeters": 700, "speedKph": 35, "roadClass": "local" },
+    { "id": 1005, "sourceId": 103, "targetId": 203, "lengthMeters": 700, "speedKph": 35, "roadClass": "local" },
+    { "id": 1006, "sourceId": 201, "targetId": 202, "lengthMeters": 650, "speedKph": 40, "roadClass": "collector" },
+    { "id": 1007, "sourceId": 202, "targetId": 203, "lengthMeters": 650, "speedKph": 40, "roadClass": "collector" },
+    { "id": 1008, "sourceId": 102, "targetId": 201, "lengthMeters": 900, "speedKph": 55, "roadClass": "arterial" },
+    { "id": 1009, "sourceId": 103, "targetId": 202, "lengthMeters": 900, "speedKph": 55, "roadClass": "arterial" }
+  ]
+}

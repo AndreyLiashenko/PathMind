@@ -1,0 +1,15 @@
+<section class="panel">
+  <p class="eyebrow">Project direction</p>
+  <h1>PathMind is being shaped into an IoV digital twin platform.</h1>
+  <p class="summary">
+    The current implementation pass establishes the monorepo and first vertical slice,
+    while the broader roadmap in <code>PLAN.md</code> covers simulation, fuzzy logic,
+    Kafka streaming, ML inference, and experiment comparison.
+  </p>
+
+  <ul>
+    @for (pillar of pillars; track pillar) {
+      <li>{{ pillar }}</li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,75 @@
+:host {
+  display: block;
+  height: 100%;
+  min-width: 0;
+}
+
+.map-frame {
+  height: 100%;
+  position: relative;
+}
+
+.map-shell {
+  border-radius: 1rem;
+  height: 100%;
+  min-height: clamp(36rem, calc(100vh - 10rem), 60rem);
+  overflow: hidden;
+  width: 100%;
+}
+
+.map-legend {
+  backdrop-filter: blur(16px);
+  background: rgba(2, 6, 23, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0.9rem;
+  bottom: 1rem;
+  color: #e2e8f0;
+  display: grid;
+  gap: 0.85rem;
+  left: 1rem;
+  max-width: min(20rem, calc(100% - 2rem));
+  padding: 0.85rem 0.95rem;
+  position: absolute;
+  z-index: 2;
+}
+
+.legend-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.legend-group p {
+  color: #7dd3fc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.legend-item {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.legend-swatch {
+  border-radius: 999px;
+  display: inline-block;
+  height: 0.8rem;
+  width: 0.8rem;
+}
+
+.legend-swatch-node {
+  background: #fde68a;
+}
+
+.legend-swatch-vehicle {
+  background: #f97316;
+}
+
+@media (max-width: 1240px) {
+  .map-shell {
+    min-height: 36rem;
+  }
+}

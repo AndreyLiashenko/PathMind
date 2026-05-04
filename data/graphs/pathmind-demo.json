@@ -1,0 +1,24 @@
+{
+  "name": "pathmind-demo",
+  "displayName": "PathMind Demo Corridor",
+  "description": "Small starter graph used as the default development dataset.",
+  "nodes": [
+    { "id": 1, "name": "North Gate", "latitude": 50.5210, "longitude": 30.2500 },
+    { "id": 2, "name": "Central Avenue", "latitude": 50.5210, "longitude": 30.2520 },
+    { "id": 3, "name": "Industrial Park", "latitude": 50.5194, "longitude": 30.2492 },
+    { "id": 4, "name": "University Hub", "latitude": 50.5188, "longitude": 30.2521 },
+    { "id": 5, "name": "South Junction", "latitude": 50.5172, "longitude": 30.2538 },
+    { "id": 6, "name": "River Exit", "latitude": 50.5158, "longitude": 30.2550 }
+  ],
+  "edges": [
+    { "id": 1, "sourceId": 1, "targetId": 2, "lengthMeters": 1000, "speedKph": 50, "roadClass": "arterial" },
+    { "id": 2, "sourceId": 1, "targetId": 3, "lengthMeters": 700, "speedKph": 30, "roadClass": "collector" },
+    { "id": 3, "sourceId": 2, "targetId": 4, "lengthMeters": 800, "speedKph": 50, "roadClass": "arterial" },
+    { "id": 4, "sourceId": 3, "targetId": 4, "lengthMeters": 500, "speedKph": 25, "roadClass": "local" },
+    { "id": 5, "sourceId": 2, "targetId": 5, "lengthMeters": 1500, "speedKph": 70, "roadClass": "express" },
+    { "id": 6, "sourceId": 4, "targetId": 5, "lengthMeters": 400, "speedKph": 40, "roadClass": "local" },
+    { "id": 7, "sourceId": 5, "targetId": 6, "lengthMeters": 900, "speedKph": 45, "roadClass": "collector" },
+    { "id": 8, "sourceId": 4, "targetId": 6, "lengthMeters": 1100, "speedKph": 55, "roadClass": "arterial" },
+    { "id": 9, "sourceId": 3, "targetId": 6, "lengthMeters": 3000, "speedKph": 60, "roadClass": "express" }
+  ]
+}

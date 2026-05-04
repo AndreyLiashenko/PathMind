@@ -1,0 +1,6 @@
+{
+  "name": "pathmind-execute-next-iteration",
+  "owner": "pathmind",
+  "description": "Run one ready PathMind iteration, verify it, update progress, and stop.",
+  "tags": ["pathmind", "iteration", "verification", "roadmap"]
+}

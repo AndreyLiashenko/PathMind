@@ -1,0 +1,12 @@
+{
+  "inputName": "features",
+  "outputName": "predicted_speed_kph",
+  "featureNames": [
+    "base_speed_kph",
+    "current_speed_kph",
+    "speed_efficiency",
+    "load_factor",
+    "traffic_trend",
+    "edge_length_km"
+  ]
+}

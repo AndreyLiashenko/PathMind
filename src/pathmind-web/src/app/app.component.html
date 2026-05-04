@@ -1,0 +1,33 @@
+<div class="shell">
+  <header class="header">
+    <div>
+      <p class="eyebrow">{{ text.eyebrow }}</p>
+      <a class="brand" routerLink="/">{{ title }}</a>
+    </div>
+
+    <div class="header-tools">
+      <nav class="nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          {{ text.home }}
+        </a>
+        <a routerLink="/simulation" routerLinkActive="active">
+          {{ text.simulation }}
+        </a>
+        <a routerLink="/about" routerLinkActive="active">{{ text.about }}</a>
+      </nav>
+
+      <div class="language-switch" role="group" [attr.aria-label]="text.language">
+        <button type="button" [class.active]="selectedLanguage === 'uk'" (click)="setLanguage('uk')">{{ text.ukrainian }}</button>
+        <button type="button" [class.active]="selectedLanguage === 'en'" (click)="setLanguage('en')">{{ text.english }}</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    {{ text.footer }}
+  </footer>
+</div>

@@ -1,0 +1,41 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">{{ text.eyebrow }}</p>
+    <h1>{{ text.title }}</h1>
+    <p class="summary">{{ text.summary }}</p>
+
+    <div class="actions">
+      <a class="primary-action" routerLink="/simulation">{{ text.openSimulation }}</a>
+      <a class="secondary-action" routerLink="/simulation/routes">{{ text.openRoutes }}</a>
+    </div>
+  </div>
+
+  <div class="hero-card">
+    <p class="label">{{ text.inside }}</p>
+    <ul>
+      @for (pillar of text.pillars; track pillar) {
+        <li>{{ pillar }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="panel">
+    <p class="label">{{ text.simulationLabel }}</p>
+    <h2>{{ text.simulationTitle }}</h2>
+    <p>{{ text.simulationText }}</p>
+  </article>
+
+  <article class="panel">
+    <p class="label">{{ text.routingLabel }}</p>
+    <h2>{{ text.routingTitle }}</h2>
+    <p>{{ text.routingText }}</p>
+  </article>
+
+  <article class="panel">
+    <p class="label">{{ text.explainabilityLabel }}</p>
+    <h2>{{ text.explainabilityTitle }}</h2>
+    <p>{{ text.explainabilityText }}</p>
+  </article>
+</section>

@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PathMind.Api/PathMind.Api.csproj" />
+    <Project Path="src/PathMind.Core/PathMind.Core.csproj" />
+    <Project Path="src/PathMind.FuzzyAdaptive/PathMind.FuzzyAdaptive.csproj" />
+    <Project Path="src/PathMind.Graph/PathMind.Graph.csproj" />
+    <Project Path="src/PathMind.Messaging/PathMind.Messaging.csproj" />
+    <Project Path="src/PathMind.ML/PathMind.ML.csproj" />
+    <Project Path="src/PathMind.Persistence/PathMind.Persistence.csproj" />
+    <Project Path="src/PathMind.Routing/PathMind.Routing.csproj" />
+    <Project Path="src/PathMind.Simulation/PathMind.Simulation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PathMind.FuzzyAdaptive.Tests/PathMind.FuzzyAdaptive.Tests.csproj" />
+    <Project Path="tests/PathMind.Graph.Tests/PathMind.Graph.Tests.csproj" />
+    <Project Path="tests/PathMind.Messaging.Tests/PathMind.Messaging.Tests.csproj" />
+    <Project Path="tests/PathMind.ML.Tests/PathMind.ML.Tests.csproj" />
+    <Project Path="tests/PathMind.Persistence.Tests/PathMind.Persistence.Tests.csproj" />
+    <Project Path="tests/PathMind.Routing.Tests/PathMind.Routing.Tests.csproj" />
+    <Project Path="tests/PathMind.Simulation.Tests/PathMind.Simulation.Tests.csproj" />
+  </Folder>
+</Solution>

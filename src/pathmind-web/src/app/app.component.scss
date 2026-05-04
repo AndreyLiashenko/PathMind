@@ -1,0 +1,108 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.shell {
+  display: grid;
+  gap: 1.25rem;
+  min-height: 100vh;
+  padding: 1rem clamp(0.75rem, 1.25vw, 1.25rem) 1rem;
+  width: 100%;
+}
+
+.header {
+  align-items: end;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.header-tools {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.eyebrow {
+  color: #7dd3fc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+}
+
+.brand {
+  color: #f8fafc;
+  font-size: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: end;
+}
+
+.nav a {
+  border-radius: 999px;
+  color: #94a3b8;
+  padding: 0.5rem 0.8rem;
+  text-decoration: none;
+}
+
+.nav a.active,
+.nav a:hover {
+  background: rgba(56, 189, 248, 0.12);
+  color: #f8fafc;
+}
+
+.language-switch {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  display: inline-flex;
+  padding: 0.2rem;
+}
+
+.language-switch button {
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  color: #cbd5e1;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.5rem 0.85rem;
+}
+
+.language-switch button.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: #f8fafc;
+}
+
+.content {
+  display: block;
+  min-height: 0;
+  min-width: 0;
+}
+
+.footer {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .header-tools {
+    justify-content: start;
+  }
+}

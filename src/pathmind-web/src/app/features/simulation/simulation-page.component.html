@@ -1,0 +1,16 @@
+<section class="simulation-shell">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">{{ text.eyebrow }}</p>
+      <h1>{{ text.title }}</h1>
+    </div>
+
+    <nav class="tab-nav" aria-label="Simulation tabs">
+      @for (tab of tabs; track tab.route) {
+        <a [routerLink]="tab.route" routerLinkActive="active">{{ tab.label }}</a>
+      }
+    </nav>
+  </div>
+
+  <router-outlet />
+</section>

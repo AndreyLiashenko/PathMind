@@ -1,0 +1,124 @@
+@if (errorMessage) {
+  <section class="panel error-panel">
+    <p>{{ errorMessage }}</p>
+  </section>
+}
+
+<section class="workspace">
+  <section class="panel control-panel">
+    <div class="section-heading">
+      <p class="label">{{ text.trafficPressureMap }}</p>
+      <h2>{{ text.congestionByEdge }}</h2>
+      <p class="helper-text">{{ text.congestionIntro }}</p>
+    </div>
+
+    <div class="stats-grid">
+      @for (summary of congestionSummaries; track summary.label) {
+        <article class="stat-card">
+          <span class="stat-dot" [style.background]="summary.color"></span>
+          <div>
+            <p>{{ summary.label }}</p>
+            <strong>{{ summary.edgeCount }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (selectedEdge; as edge) {
+      <div class="edge-card">
+        <div class="edge-card-heading">
+          <div>
+            <p class="label">{{ text.selectedEdge }}</p>
+            <h3>{{ edge.source.name }} -> {{ edge.target.name }}</h3>
+          </div>
+
+          <button type="button" class="secondary" (click)="clearSelectedEdge()">{{ text.clear }}</button>
+        </div>
+
+        <div class="edge-state">
+          <span class="state-dot" [style.background]="edge.color"></span>
+          <strong>{{ edge.congestionLabel }}</strong>
+        </div>
+
+        <dl>
+          <div>
+            <dt>{{ text.vehiclesOnEdge }}</dt>
+            <dd>{{ edge.vehicleCount }}</dd>
+          </div>
+          <div>
+            <dt>{{ text.relativeLoad }}</dt>
+            <dd>{{ edge.normalizedLoad | percent: '1.0-0' }}</dd>
+          </div>
+          <div>
+            <dt>{{ text.length }}</dt>
+            <dd>{{ edge.edge.lengthMeters | number: '1.0-0' }} m</dd>
+          </div>
+          <div>
+            <dt>{{ text.speed }}</dt>
+            <dd>{{ edge.edge.speedKph | number: '1.0-0' }} kph</dd>
+          </div>
+        </dl>
+      </div>
+    } @else {
+      <div class="edge-empty">
+        <p>{{ text.clickHint }}</p>
+      </div>
+    }
+  </section>
+
+  <section class="panel map-panel">
+    <div class="section-heading">
+      <p class="label">{{ text.congestionMap }}</p>
+      <h2>{{ graph?.graphName ?? 'Loading graph' }}</h2>
+      <p class="helper-text">
+        {{ status?.vehicleCount ?? 0 }} {{ text.simulatedVehicles }}, {{ status?.tickCount ?? 0 }} {{ text.ticks }}, {{ text.liveSnapshot }}.
+      </p>
+    </div>
+
+    <div class="map-layout">
+      <app-traffic-map
+        [graph]="graph"
+        [edgeStatuses]="edgeStatuses"
+        [edgeLegendItems]="edgeLegendItems"
+        [selectedEdgeId]="selectedEdgeId"
+        (edgeSelected)="onEdgeSelected($event)" />
+
+      @if (selectedEdge; as edge) {
+        <aside class="edge-overlay">
+          <div class="edge-card-heading">
+            <div>
+              <p class="label">{{ text.selectedEdge }}</p>
+              <h3>{{ edge.source.name }} -> {{ edge.target.name }}</h3>
+            </div>
+
+            <button type="button" class="secondary" (click)="clearSelectedEdge()">{{ text.clear }}</button>
+          </div>
+
+          <div class="edge-state">
+            <span class="state-dot" [style.background]="edge.color"></span>
+            <strong>{{ edge.congestionLabel }}</strong>
+          </div>
+
+          <dl>
+            <div>
+              <dt>{{ text.vehiclesOnEdge }}</dt>
+              <dd>{{ edge.vehicleCount }}</dd>
+            </div>
+            <div>
+              <dt>{{ text.relativeLoad }}</dt>
+              <dd>{{ edge.normalizedLoad | percent: '1.0-0' }}</dd>
+            </div>
+            <div>
+              <dt>{{ text.length }}</dt>
+              <dd>{{ edge.edge.lengthMeters | number: '1.0-0' }} m</dd>
+            </div>
+            <div>
+              <dt>{{ text.speed }}</dt>
+              <dd>{{ edge.edge.speedKph | number: '1.0-0' }} kph</dd>
+            </div>
+          </dl>
+        </aside>
+      }
+    </div>
+  </section>
+</section>

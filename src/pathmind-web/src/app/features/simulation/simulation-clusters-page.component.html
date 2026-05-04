@@ -1,0 +1,213 @@
+@if (errorMessage) {
+  <section class="panel error-panel">
+    <p>{{ errorMessage }}</p>
+  </section>
+}
+
+<section class="panel header-panel">
+  <div>
+    <p class="label">{{ copy.pageLabel }}</p>
+    <h2>{{ copy.pageTitle }}</h2>
+  </div>
+</section>
+
+<section class="kpi-grid">
+  <article class="panel kpi-card">
+    <span class="metric-label">{{ copy.rules }}</span>
+    <strong>{{ rules.length }}</strong>
+    <p>{{ copy.rulesCaption }}</p>
+  </article>
+
+  <article class="panel kpi-card">
+    <span class="metric-label">{{ copy.updatedSegments }}</span>
+    <strong>{{ fuzzyStatus?.updatedEdgeCount ?? 0 }}</strong>
+    <p>{{ copy.updatedSegmentsCaption }}</p>
+  </article>
+
+  <article class="panel kpi-card">
+    <span class="metric-label">{{ copy.stableState }}</span>
+    <strong>{{ stableModeEdgeCount }}</strong>
+    <p>{{ copy.stableStateCaption }}</p>
+  </article>
+
+  <article class="panel kpi-card">
+    <span class="metric-label">{{ copy.incidentState }}</span>
+    <strong>{{ incidentModeEdgeCount }}</strong>
+    <p>{{ copy.incidentStateCaption }}</p>
+  </article>
+
+  <article class="panel kpi-card">
+    <span class="metric-label">{{ copy.averageDrop }}</span>
+    <strong>{{ averageSpeedDropKph | number: '1.1-1' }} <small>km/h</small></strong>
+    <p>{{ copy.averageDropCaption }}</p>
+  </article>
+
+  <article class="panel kpi-card">
+    <span class="metric-label">{{ copy.maxDelay }}</span>
+    <strong>{{ maxAdditionalDelaySeconds | number: '1.0-1' }} <small>s</small></strong>
+    <p>{{ copy.maxDelayCaption }}</p>
+  </article>
+</section>
+
+<section class="content-grid">
+  <article class="panel chart-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="label">{{ copy.featureSpaceLabel }}</p>
+        <h3>{{ copy.featureSpaceTitle }}</h3>
+      </div>
+
+      <div class="axis-legend">
+        <span>{{ copy.pointLegend }}</span>
+        <span>η — {{ copy.efficiency }}</span>
+        <span>L — {{ copy.load }}</span>
+        <span>τ — {{ copy.trend }}</span>
+      </div>
+    </div>
+
+    <svg viewBox="0 0 440 320" class="feature-space" aria-label="3D feature space">
+      @for (line of featureSpaceLines; track $index) {
+        <line [attr.x1]="line.x1" [attr.y1]="line.y1" [attr.x2]="line.x2" [attr.y2]="line.y2" />
+      }
+
+      @for (point of featurePoints3d; track trackFeaturePoint($index, point)) {
+        <circle
+          class="feature-point"
+          [class.feature-point-selected]="point.isSelected"
+          [attr.cx]="point.x"
+          [attr.cy]="point.y"
+          [attr.r]="point.isSelected ? 6 : 4.2"
+          [attr.fill]="point.color"
+          (click)="selectEdge(point.edgeId)" />
+      }
+
+      <text x="402" y="198">η</text>
+      <text x="224" y="26">L</text>
+      <text x="58" y="198">τ</text>
+    </svg>
+  </article>
+
+  <article class="panel details-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="label">{{ copy.selectedSegmentLabel }}</p>
+        <h3>
+          @if (selectedEdgeView; as edge) {
+            {{ copy.segment }} #{{ edge.edgeId }}
+          } @else {
+            {{ copy.noSelectionTitle }}
+          }
+        </h3>
+      </div>
+
+      @if (selectedEdgeView; as edge) {
+        <span class="reaction-chip" [style.border-color]="edge.dominantRuleColor" [style.color]="edge.dominantRuleColor">
+          {{ edge.reactionLabel }}
+        </span>
+      }
+    </div>
+
+    @if (selectedEdgeView; as edge) {
+      <div class="detail-actions">
+        <button type="button" class="detail-action" (click)="openSelectedEdgeInCongestion()">
+          {{ copy.openInCongestion }}
+        </button>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-card">
+          <span>{{ copy.dominantRule }}</span>
+          <strong>{{ edge.dominantRuleLabel }}</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.alpha }}</span>
+          <strong>{{ edge.lastAlpha | number: '1.2-2' }}</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.baseSpeed }}</span>
+          <strong>{{ edge.baseSpeedKph | number: '1.0-1' }} km/h</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.currentSpeed }}</span>
+          <strong>{{ edge.currentSpeedKph | number: '1.0-1' }} km/h</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.speedDrop }}</span>
+          <strong>{{ edge.speedDropKph | number: '1.0-1' }} km/h</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.slowdown }}</span>
+          <strong>{{ edge.slowdownPercent | number: '1.0-0' }}%</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.baseTime }}</span>
+          <strong>{{ edge.baseTravelTimeSeconds | number: '1.0-1' }} s</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.currentTime }}</span>
+          <strong>{{ edge.currentTravelTimeSeconds | number: '1.0-1' }} s</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.addedDelay }}</span>
+          <strong>{{ edge.additionalDelaySeconds | number: '1.0-1' }} s</strong>
+        </div>
+        <div class="detail-card">
+          <span>{{ copy.reactionMode }}</span>
+          <strong>{{ edge.reactionLabel }}</strong>
+        </div>
+      </div>
+    } @else {
+      <div class="empty-card">
+        <span>{{ copy.noSelectionText }}</span>
+      </div>
+    }
+  </article>
+</section>
+
+<section class="bottom-grid">
+  <article class="panel rules-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="label">{{ copy.activeRulesLabel }}</p>
+        <h3>{{ copy.activeRulesTitle }}</h3>
+      </div>
+    </div>
+
+    <div class="rule-grid">
+      @for (rule of rules; track trackRule($index, rule)) {
+        <article class="rule-card">
+          <div class="rule-title">
+            <span class="rule-dot" [style.background]="resolveRuleColor(rule.ruleId)"></span>
+            <strong>{{ copy.rule }} {{ rule.ruleId }}</strong>
+          </div>
+          <div class="rule-stats">
+            <span>{{ copy.alpha }} {{ rule.alpha | number: '1.2-2' }}</span>
+            <span>{{ copy.weight }} {{ rule.weight | number: '1.1-1' }}</span>
+          </div>
+          <div class="rule-stats rule-vectors">
+            <span>{{ copy.mu }} {{ formatVector(rule.center) }}</span>
+            <span>{{ copy.sigma }} {{ formatVector(rule.sigma) }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  </article>
+
+  <article class="panel segments-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="label">{{ copy.updatedListLabel }}</p>
+        <h3>{{ copy.updatedListTitle }}</h3>
+      </div>
+    </div>
+
+    <div class="segment-list">
+      @for (edge of recentEdgeSummaries; track trackRecentEdge($index, edge)) {
+        <button type="button" class="segment-button" [class.active]="edge.edgeId === selectedEdgeView?.edgeId" (click)="selectEdge(edge.edgeId)">
+          <span>{{ copy.segment }} #{{ edge.edgeId }}</span>
+          <strong>+{{ edge.delaySeconds | number: '1.0-1' }} s</strong>
+        </button>
+      }
+    </div>
+  </article>
+</section>

@@ -1,0 +1,284 @@
+<section class="hero">
+  <div>
+    <p class="eyebrow">Iteration 4 - Map UI</p>
+    <h1>Interactive graph view and route planner are now wired to the live API.</h1>
+    <p class="summary">
+      Load a graph, inspect it on the map, and run either Dijkstra or A* directly
+      against the current backend slice.
+    </p>
+  </div>
+
+  <div class="hero-card">
+    <p class="label">Active graph</p>
+    <h2>Graph stats</h2>
+
+    @if (stats; as currentStats) {
+      <dl>
+        <div>
+          <dt>Nodes</dt>
+          <dd>{{ currentStats.nodeCount }}</dd>
+        </div>
+        <div>
+          <dt>Edges</dt>
+          <dd>{{ currentStats.edgeCount }}</dd>
+        </div>
+        <div>
+          <dt>Speed range</dt>
+          <dd>{{ currentStats.minSpeedKph }}-{{ currentStats.maxSpeedKph }} kph</dd>
+        </div>
+      </dl>
+    } @else {
+      <p class="offline">
+        API not running yet. Start <code>PathMind.Api</code> to hydrate graph data.
+      </p>
+    }
+  </div>
+</section>
+
+@if (errorMessage) {
+  <section class="panel error-panel">
+    <p>{{ errorMessage }}</p>
+  </section>
+}
+
+<section class="workspace">
+  <section class="panel control-panel">
+    <div class="section-heading">
+      <p class="label">Graph import</p>
+      <h2>Load OSM dataset</h2>
+      <p class="control-summary">
+        Upload an <code>.osm</code>, <code>.xml</code>, or <code>.graphml</code> road graph and PathMind
+        will convert it into the internal routing catalog.
+      </p>
+    </div>
+
+    <label>
+      <span>Graph file</span>
+      <input type="file" accept=".osm,.xml,.graphml" (change)="onImportFileSelected($event)" />
+    </label>
+
+    @if (importFileName) {
+      <p class="helper-text">Selected file: <strong>{{ importFileName }}</strong></p>
+    }
+
+    <label>
+      <span>Graph identifier (optional)</span>
+      <input
+        type="text"
+        [(ngModel)]="importGraphName"
+        placeholder="kyiv-podil"
+        autocomplete="off" />
+    </label>
+
+    <label>
+      <span>Display name (optional)</span>
+      <input
+        type="text"
+        [(ngModel)]="importDisplayName"
+        placeholder="Kyiv Podil"
+        autocomplete="off" />
+    </label>
+
+    <label>
+      <span>Description (optional)</span>
+      <textarea
+        [(ngModel)]="importDescription"
+        rows="3"
+        placeholder="Imported from OpenStreetMap extract"></textarea>
+    </label>
+
+    <label class="checkbox-row">
+      <input type="checkbox" [(ngModel)]="activateImportedGraph" />
+      <span>Activate graph immediately after import</span>
+    </label>
+
+    <button type="button" (click)="importGraph()" [disabled]="!importFileName || isImportingGraph">
+      {{ isImportingGraph ? 'Importing graph...' : 'Import graph' }}
+    </button>
+
+    @if (importSuccessMessage) {
+      <div class="success-panel">
+        <p>{{ importSuccessMessage }}</p>
+      </div>
+    }
+
+    <div class="section-heading">
+      <p class="label">Graph workspace</p>
+      <h2>Route planner</h2>
+      <p class="control-summary">
+        Once a graph is loaded, inspect it on the map and run Dijkstra, classical A*, or A* TGNN directly against the active backend graph.
+      </p>
+    </div>
+
+    <label>
+      <span>Graph</span>
+      <select [(ngModel)]="selectedGraphName" (change)="onGraphChanged()">
+        @for (graphOption of availableGraphs; track graphOption.name) {
+          <option [value]="graphOption.name">
+            {{ graphOption.displayName }}
+          </option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Source node</span>
+      <select [(ngModel)]="sourceNodeId">
+        @for (node of availableNodes; track node.id) {
+          <option [ngValue]="node.id">{{ node.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Target node</span>
+      <select [(ngModel)]="targetNodeId">
+        @for (node of availableNodes; track node.id) {
+          <option [ngValue]="node.id">{{ node.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>Algorithm</span>
+      <select [(ngModel)]="selectedAlgorithm">
+        @for (algorithm of algorithms; track algorithm.value) {
+          <option [ngValue]="algorithm.value">{{ algorithm.label }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      <span>A* heuristic</span>
+      <select [(ngModel)]="selectedHeuristic" [disabled]="heuristicSelectDisabled">
+        @for (heuristic of heuristics; track heuristic.value) {
+          <option [ngValue]="heuristic.value">{{ heuristic.label }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="button-row">
+      <button type="button" (click)="findRoute()" [disabled]="isSubmittingRoute || isLoading">
+        Find route
+      </button>
+      <button
+        type="button"
+        class="secondary"
+        (click)="compareRoutes()"
+        [disabled]="isSubmittingRoute || isLoading">
+        {{ compareButtonLabel }}
+      </button>
+    </div>
+
+    <p class="helper-text demo-note">
+      Demo mode emphasizes adaptive ETA, route choice, and explored-node reduction rather than raw wall-clock search time.
+    </p>
+
+    @if (routeResult) {
+      <div class="result-card">
+        <p class="label">Route result</p>
+        <h3>{{ routeResultTitle }}</h3>
+        <p>Path: {{ routeResult.path.join(' -> ') }}</p>
+        <p>ETA: {{ formatSeconds(routeResult.totalEtaSeconds) }}</p>
+        <p>Distance: {{ formatMeters(routeResult.totalDistanceMeters) }}</p>
+        <p>Nodes explored: {{ routeResult.nodesExplored }}</p>
+        <p>Explored node IDs: {{ routeResult.exploredNodeIds.join(', ') }}</p>
+      </div>
+    }
+
+    @if (comparisonResult) {
+      <div class="result-card">
+        <p class="label">Route comparison</p>
+        <h3>{{ comparisonTitle }}</h3>
+        <p>Dijkstra path: {{ comparisonResult.dijkstra.path.join(' -> ') }}</p>
+        <p>A* path: {{ comparisonResult.aStar.path.join(' -> ') }}</p>
+        <p>A* TGNN path: {{ comparisonResult.aStarTgnn.path.join(' -> ') }}</p>
+        <p>{{ comparisonPathStory }}</p>
+        <p>Adaptive ETA spread: {{ formatSeconds(comparisonEtaSpreadSeconds) }}</p>
+        <p>A* node reduction: {{ comparisonResult.aStarNodeReductionPercent }}%</p>
+        <p>A* TGNN node reduction: {{ comparisonResult.aStarTgnnNodeReductionPercent }}%</p>
+        <p>Dijkstra explored: {{ comparisonResult.dijkstra.nodesExplored }}</p>
+        <p>A* explored: {{ comparisonResult.aStar.nodesExplored }}</p>
+        <p>A* TGNN explored: {{ comparisonResult.aStarTgnn.nodesExplored }}</p>
+      </div>
+    }
+  </section>
+
+  <section class="panel map-panel">
+    <div class="section-heading">
+      <p class="label">Map view</p>
+      <h2>{{ graph?.graphName ?? 'Loading graph' }}</h2>
+      <p class="map-summary">Routes are drawn directly on top of the graph, explored nodes are highlighted, and edge inspection stays available on click.</p>
+    </div>
+
+    <div class="map-layout">
+      <app-traffic-map
+        [graph]="graph"
+        [routeOverlays]="routeOverlays"
+        [exploredNodeIds]="exploredNodeIds"
+        [selectedEdgeId]="selectedEdgeId"
+        (edgeSelected)="onEdgeSelected($event)" />
+
+      <aside class="edge-panel">
+        <div class="section-heading edge-panel-heading">
+          <div>
+            <p class="label">Edge inspector</p>
+            <h3>{{ selectedEdgeHeading }}</h3>
+          </div>
+
+          @if (selectedEdgeDetails) {
+            <button type="button" class="secondary ghost-button" (click)="clearSelectedEdge()">Clear</button>
+          }
+        </div>
+
+        @if (selectedEdgeDetails; as edgeDetails) {
+          <div class="edge-chip-row">
+            <span class="edge-chip">Edge #{{ edgeDetails.edge.id }}</span>
+            <span class="edge-chip">{{ edgeDetails.roadClassLabel }}</span>
+            @if (edgeDetails.isOnHighlightedRoute) {
+              <span class="edge-chip edge-chip-active">On active route</span>
+            }
+          </div>
+
+          <dl class="edge-details">
+            <div>
+              <dt>Length</dt>
+              <dd>{{ formatMeters(edgeDetails.edge.lengthMeters) }}</dd>
+            </div>
+            <div>
+              <dt>Free-flow speed</dt>
+              <dd>{{ edgeDetails.edge.speedKph }} kph</dd>
+            </div>
+            <div>
+              <dt>Travel time</dt>
+              <dd>{{ formatSeconds(edgeDetails.edge.travelTimeSeconds) }}</dd>
+            </div>
+            <div>
+              <dt>Source coordinates</dt>
+              <dd>{{ formatCoordinate(edgeDetails.source.latitude, edgeDetails.source.longitude) }}</dd>
+            </div>
+            <div>
+              <dt>Target coordinates</dt>
+              <dd>{{ formatCoordinate(edgeDetails.target.latitude, edgeDetails.target.longitude) }}</dd>
+            </div>
+            <div>
+              <dt>Route participation</dt>
+              <dd>
+                {{
+                  edgeDetails.isOnHighlightedRoute
+                    ? 'Highlighted in the active route overlay'
+                    : 'Not part of the active route overlay'
+                }}
+              </dd>
+            </div>
+          </dl>
+        } @else {
+          <div class="edge-empty-state">
+            <p>Choose a segment directly on the map to inspect its endpoints, cost profile, and route participation.</p>
+            <p>The selected edge is highlighted immediately so the visual context stays anchored on the graph.</p>
+          </div>
+        }
+      </aside>
+    </div>
+  </section>
+</section>
